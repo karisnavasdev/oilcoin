@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barrel Bank | $BarrelBank on Solana</title>
+  <meta name="description" content="Barrel Bank — Aureus Petroleum. Limitless Wealth. The gold & oil meme bank on Solana." />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f4e4a6;
+      --gold-dark: #8b6914;
+      --oil: #0a0a0c;
+      --oil-mid: #141418;
+      --bronze: #8b5a2b;
+      --amber: #c9a227;
+      --text: #f5ecd8;
+      --text-muted: #b8a88a;
+      --glass: rgba(10, 8, 4, 0.72);
+      --border-gold: linear-gradient(135deg, #f4e4a6 0%, #d4af37 35%, #8b6914 70%, #d4af37 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Libre Baskerville", Georgia, serif;
+      color: var(--text);
+      background: var(--oil);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* Background video */
+    .video-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+    .video-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(5, 4, 2, 0.55) 0%, rgba(8, 6, 3, 0.82) 45%, rgba(6, 5, 3, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+      background: rgba(8, 6, 3, 0.88);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      backdrop-filter: blur(12px);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--gold-light);
+    }
+    .nav-brand img {
+      height: 48px;
+      width: auto;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+    }
+    .nav-brand span {
+      font-family: Cinzel, serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: Cinzel, serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      font-family: Cinzel, serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.25rem;
+      background: linear-gradient(180deg, #f0d878 0%, #c9a227 40%, #8b6914 100%);
+      color: #1a1204;
+      border: 1px solid #f4e4a6;
+      border-radius: 2px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(212, 175, 55, 0.5);
+    }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--gold);
+      padding: 0.4rem 0.6rem;
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    main { padding-top: 72px; }
+
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    section h2 {
+      font-family: Cinzel, serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 20px rgba(212, 175, 55, 0.3);
+    }
+    .section-tag {
+      display: block;
+      text-align: center;
+      font-family: Cinzel, serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 2.5rem;
+    }
+    .gold-line {
+      width: 120px;
+      height: 2px;
+      margin: 0 auto 2rem;
+      background: var(--border-gold);
+      border-radius: 1px;
+    }
+
+    /* Hero */
+    #hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem 5rem;
+      max-width: 900px;
+    }
+    #hero .hero-logo {
+      width: min(320px, 85vw);
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 8px 40px rgba(0,0,0,0.7)) drop-shadow(0 0 60px rgba(212, 175, 55, 0.25));
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    #hero h1 {
+      font-family: Cinzel, serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #fff8e0 0%, #f4e4a6 30%, #d4af37 60%, #8b6914 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.25rem;
+    }
+    .ticker {
+      font-family: Cinzel, serif;
+      font-size: 1rem;
+      letter-spacing: 0.4em;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+    .hero-motto {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      font-family: Cinzel, serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.75rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #f0d878 0%, #c9a227 45%, #7a5c10 100%);
+      color: #1a1204;
+      border: 1px solid #f4e4a6;
+      box-shadow: 0 4px 24px rgba(212, 175, 55, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(212, 175, 55, 0.55);
+    }
+    .btn-outline {
+      background: rgba(10, 8, 4, 0.6);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold);
+    }
+    .ca-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 0.85rem 1.25rem;
+      background: var(--glass);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 4px;
+      max-width: 100%;
+    }
+    .ca-label {
+      font-family: Cinzel, serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--bronze);
+      text-transform: uppercase;
+    }
+    .ca-value {
+      font-family: "Courier New", monospace;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      word-break: break-all;
+    }
+    .copy-btn {
+      font-family: Cinzel, serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      padding: 0.4rem 0.75rem;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover { background: rgba(212, 175, 55, 0.15); }
+    .copy-btn.copied { color: #7cfc7c; border-color: #7cfc7c; }
+
+    /* Panels */
+    .panel {
+      background: var(--glass);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 6px;
+      padding: 2rem;
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(244, 228, 166, 0.08);
+    }
+    .panel p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .panel p:last-child { margin-bottom: 0; }
+    .panel strong { color: var(--gold-light); }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .about-grid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .about-grid img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 32px rgba(212, 175, 55, 0.2);
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .pillar {
+      text-align: center;
+      padding: 1.25rem;
+      background: rgba(20, 16, 8, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 4px;
+    }
+    .pillar-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .pillar h3 {
+      font-family: Cinzel, serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
+    }
+    .pillar p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* How to buy */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .step {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1.25rem 1.5rem;
+      background: rgba(20, 16, 8, 0.45);
+      border-left: 3px solid var(--gold-dark);
+      border-radius: 0 4px 4px 0;
+    }
+    .step-num {
+      font-family: Cinzel, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 2rem;
+    }
+    .step h3 {
+      font-family: Cinzel, serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      margin-bottom: 0.35rem;
+    }
+    .step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: left;
+    }
+    .step a {
+      color: var(--amber);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .step a:hover { color: var(--gold-light); }
+    .how-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Chart */
+    .chart-wrap {
+      margin-top: 1rem;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #0d0d0f;
+      min-height: 500px;
+    }
+    .chart-wrap iframe {
+      width: 100%;
+      height: 520px;
+      border: none;
+      display: block;
+    }
+    .chart-link {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .chart-link a {
+      font-family: Cinzel, serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .chart-link a:hover { color: var(--gold-light); text-decoration: underline; }
+
+    /* Join us */
+    #joinus {
+      max-width: 1200px;
+      padding-bottom: 6rem;
+    }
+    .join-banner {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      background: linear-gradient(var(--oil-mid), var(--oil-mid)) padding-box,
+                  var(--border-gold) border-box;
+      margin-bottom: 2rem;
+      display: block;
+      box-shadow: 0 16px 56px rgba(0, 0, 0, 0.5);
+    }
+    .join-content {
+      text-align: center;
+    }
+    .join-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: Cinzel, serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem 1.5rem;
+      text-decoration: none;
+      color: var(--gold-light);
+      background: rgba(10, 8, 4, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 4px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .social-btn:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold);
+    }
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      background: rgba(5, 4, 2, 0.9);
+    }
+    footer span { color: var(--bronze); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0.75rem 1rem; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(8, 6, 3, 0.98);
+        padding: 1rem;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .pillars { grid-template-columns: 1fr; }
+      section { padding: 3.5rem 1.25rem; }
+      .chart-wrap iframe { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="video-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+      <source src="123.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="video-overlay" aria-hidden="true"></div>
+
+  <nav>
+    <a class="nav-brand" href="#hero">
+      <img src="logo.png" alt="Barrel Bank" width="48" height="48" />
+      <span>Barrel Bank</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle menu" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#howtobuy">How to Buy</a></li>
+      <li><a href="#chart">Chart</a></li>
+      <li><a href="#joinus">Join Us</a></li>
+    </ul>
+    <a class="nav-cta" href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=abcdpump" target="_blank" rel="noopener noreferrer">Buy Now</a>
+  </nav>
+
+  <main>
+    <section id="hero">
+      <img class="hero-logo" src="logo.png" alt="Barrel Bank logo" width="320" height="320" />
+      <p class="ticker">$BarrelBank</p>
+      <h1>Barrel Bank</h1>
+      <p class="hero-motto">Aureus Petroleum. Limitless Wealth. In oil we trust — the golden vault on Solana.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=abcdpump" target="_blank" rel="noopener noreferrer">Buy on PumpSwap</a>
+        <a class="btn btn-outline" href="https://dexscreener.com/solana/abcdpump" target="_blank" rel="noopener noreferrer">View Chart</a>
+        <a class="btn btn-outline" href="https://x.com/BankofBarrel" target="_blank" rel="noopener noreferrer">Follow on X</a>
+      </div>
+      <div class="ca-box">
+        <span class="ca-label">Contract</span>
+        <code class="ca-value" id="caText">abcdpump</code>
+        <button class="copy-btn" type="button" id="copyCa" data-copy="abcdpump">Copy CA</button>
+      </div>
+    </section>
+
+    <section id="about">
+      <span class="section-tag">The Vault</span>
+      <h2>About Barrel Bank</h2>
+      <div class="gold-line"></div>
+      <div class="panel">
+        <p>
+          <strong>Barrel Bank</strong> ($BarrelBank) is the meme coin where black gold meets bullion.
+          A steampunk treasury built on Solana — part oil baron, part central bank, all drip.
+        </p>
+        <p>
+          Stack barrels. Stack gold. Stack the chart. No fractional reserve — only full-send petroleum finance.
+        </p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🛢️</div>
+          <h3>Black Gold</h3>
+          <p>Crude energy. Liquid assets. Pure meme fuel from the pump.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🏦</div>
+          <h3>The Vault</h3>
+          <p>Bank-grade aesthetics. Your bags, insured by vibes and volume.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">✨</div>
+          <h3>Aureus</h3>
+          <p>Golden city in the clouds. Limitless wealth — one swap at a time.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <img src="meme/1.png" alt="Barrel Bank meme" loading="lazy" />
+        <img src="meme/2.png" alt="Barrel Bank meme" loading="lazy" />
+        <img src="meme/3.png" alt="Barrel Bank meme" loading="lazy" />
+        <img src="meme/4.png" alt="Barrel Bank meme" loading="lazy" />
+        <img src="meme/5.png" alt="Barrel Bank meme" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="howtobuy">
+      <span class="section-tag">Acquire Assets</span>
+      <h2>How to Buy</h2>
+      <div class="gold-line"></div>
+      <div class="panel">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Get a Solana Wallet</h3>
+              <p>Install Phantom, Solflare, or your preferred Solana wallet. Fund it with SOL for gas and swaps.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Copy the Contract</h3>
+              <p>Use CA <strong>abcdpump</strong> — tap Copy CA on this page or verify on Dexscreener before you buy.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Swap on PumpSwap</h3>
+              <p>
+                Open
+                <a href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=abcdpump" target="_blank" rel="noopener noreferrer">PumpSwap</a>,
+                connect your wallet, and swap SOL for $BarrelBank.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Join the Community</h3>
+              <p>
+                Follow
+                <a href="https://x.com/BankofBarrel" target="_blank" rel="noopener noreferrer">@BankofBarrel</a>
+                on X and ride the golden barrels with the bank.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="how-cta">
+          <a class="btn btn-primary" href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=abcdpump" target="_blank" rel="noopener noreferrer">Buy $BarrelBank Now</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="chart">
+      <span class="section-tag">Live Markets</span>
+      <h2>Chart</h2>
+      <div class="gold-line"></div>
+      <div class="chart-wrap">
+        <iframe
+          src="https://dexscreener.com/solana/abcdpump?embed=1&theme=dark&trades=0&info=0"
+          title="Barrel Bank Dexscreener Chart"
+          allow="clipboard-write"
+          loading="lazy"
+        ></iframe>
+      </div>
+      <p class="chart-link">
+        <a href="https://dexscreener.com/solana/abcdpump" target="_blank" rel="noopener noreferrer">Open full chart on Dexscreener →</a>
+      </p>
+    </section>
+
+    <section id="joinus">
+      <span class="section-tag">The Syndicate</span>
+      <h2>Join Us</h2>
+      <div class="gold-line"></div>
+      <img class="join-banner" src="banner.png" alt="Barrel Bank — Aureus Petroleum. Limitless Wealth." width="1200" height="auto" />
+      <div class="panel join-content">
+        <p>
+          Become a shareholder in the golden refinery. Follow the official channels, share the memes,
+          and help build the most opulent oil bank on Solana.
+        </p>
+        <div class="social-row">
+          <a class="social-btn" href="https://x.com/BankofBarrel" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            @BankofBarrel
+          </a>
+          <a class="social-btn" href="https://swap.pump.fun/?input=So11111111111111111111111111111111111111112&output=abcdpump" target="_blank" rel="noopener noreferrer">
+            Buy on PumpSwap
+          </a>
+          <a class="social-btn" href="https://dexscreener.com/solana/abcdpump" target="_blank" rel="noopener noreferrer">
+            Dexscreener
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <span>Barrel Bank</span> · $BarrelBank · Solana · Not financial advice. Meme coin — DYOR.</p>
+  </footer>
+
+  <script>
+    document.getElementById("copyCa").addEventListener("click", function () {
+      var ca = this.getAttribute("data-copy");
+      navigator.clipboard.writeText(ca).then(function () {
+        var btn = document.getElementById("copyCa");
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = "Copy CA";
+          btn.classList.remove("copied");
+        }, 2000);
+      });
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", function () {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        document.getElementById("navLinks").classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>
